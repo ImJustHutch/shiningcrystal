@@ -584,7 +584,7 @@ RadioTower1FLuckyChannelSignText:
 
 RadioTower1FMoveTutorIntro1Text:
 	text "Hey kid! I heard"
-	line "your fight versus"
+	line "your fight against"
 	
 	para "TEAM ROCKET over"
 	line "the radio."
@@ -593,55 +593,46 @@ RadioTower1FMoveTutorIntro1Text:
 	para "You remind me of"
 	line "this other kid who"
 	
-	para "ran TEAM ROCKET"
-	line "outta CELADON CITY"
-	cont "a few years ago."
+	para "ran them outta"
+	line "CELADON CITY a few"
+	cont "years ago."
 	
-	para "Yup, they ran the"
-	line "GAME CORNER over"
-	cont "there for a while."
+	para "Anyway, I just"
+	line "got back from"
 	
-	para "'Course, no one"
-	line "knew it at the"
-	cont "time."
+	para "visiting a MANIAC"
+	line "friend of mine in"
 	
-	para "Oh, but they had"
-	line "the best prizes,"
-	cont "TMs especially!"
+	para "VERMILLION and"
+	line "wanted to thank you"
 	
-	para "You can't get 'em"
-	line "anymore either!"
-	
-	para "I think they were"
-	line "discontinued after"
-	cont "TEAM ROCKET left."
-	
-	para "Anyway."
-	
-	para "Thanks for puttin'"
-	line "a stop to their"
-	cont "plans again."
+	para "for puttin' a stop"
+	line "to their plans."
 	done
 	
 RadioTower1FMoveTutorIntro2Text:
-	text "Hey! I know!"
-	line "I still have those"
+	text "Hey! I know My"
+	line "buddy shared some"
 	
-	para "old TMs from back"
-	line "in the day."
+	para "old TMs with me"
+	line "from back in the"
+	cont "day."
 	
 	para "I'm not willin' to"
 	line "part with 'em, but"
 	
 	para "I'd be happy to"
 	line "teach 'em to your"
-	cont "#MON whenever!"
 	
-	para "You can find me"
-	line "hangin' around the"
-	cont "GAME CORNER."
+	para "#MON whenever as"
+	line "my way of sayin'"
+	cont "thanks!"
 	
-	para "See ya, kid!"
+	para "Come find me"
+	line "in the house near"
+	cont "the GAME CORNER."
+	
+	para "See ya later, kid!"
 	done
 
 RadioTower1FMoveTutorMoveText:

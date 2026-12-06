@@ -2,15 +2,26 @@
 	const BILLSFAMILYSHOUSE_BILL
 	const BILLSFAMILYSHOUSE_POKEFAN_F
 	const BILLSFAMILYSHOUSE_TWIN
+	const BILLSFAMILYSHOUSE_MOVETUTOR
 
 BillsFamilysHouse_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, BillsFamilysHouseBillsDadCallback
+	
+BillsFamilysHouseBillsDadCallback:
+	checkevent EVENT_MET_MOVE_TUTOR
+	iffalse .finish
+	appear BILLSFAMILYSHOUSE_MOVETUTOR
+.finish
+	endcallback
 
 BillScript:
 	faceplayer
 	opentext
+	checkevent EVENT_MET_MOVE_TUTOR
+	iftrue .PopBack
 	checkevent EVENT_GOT_EEVEE
 	iftrue .GotEevee
 	writetext BillTakeThisEeveeText
@@ -44,7 +55,13 @@ BillScript:
 	end
 
 .GotEevee:
-	writetext BillPopWontWorkText
+	writetext BillPopTravelingText
+	waitbutton
+	closetext
+	end
+
+.PopBack:
+	writetext BillPopBackText
 	waitbutton
 	closetext
 	end
@@ -105,6 +122,118 @@ BillsHouseBookshelf2:
 
 BillsHouseRadio:
 	jumpstd Radio2Script
+	
+MoveTutorScript:
+	faceplayer
+	opentext
+	writetext BillsDadAskTeachAMoveText
+	yesorno
+	iffalse .Refused
+.TeachAnotherMove
+	writetext BillsDadWhichMoveShouldITeachText
+	loadmenu .MoveMenuHeader
+	verticalmenu
+	closewindow
+	ifequal MOVETUTOR_FLAMETHROWER, .Flamethrower
+	ifequal MOVETUTOR_THUNDERBOLT, .Thunderbolt
+	ifequal MOVETUTOR_ICE_BEAM, .IceBeam
+	sjump .Incompatible
+	
+.Flamethrower:
+	setval MOVETUTOR_FLAMETHROWER
+	writetext BillsDadMoveText
+	special MoveTutor
+	ifequal FALSE, .TeachMove
+	sjump .Incompatible
+
+.Thunderbolt:
+	setval MOVETUTOR_THUNDERBOLT
+	writetext BillsDadMoveText
+	special MoveTutor
+	ifequal FALSE, .TeachMove
+	sjump .Incompatible
+
+.IceBeam:
+	setval MOVETUTOR_ICE_BEAM
+	writetext BillsDadMoveText
+	special MoveTutor
+	ifequal FALSE, .TeachMove
+	sjump .Incompatible
+
+.MoveMenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .MenuData
+	db 1 ; default option
+
+.MenuData:
+	db STATICMENU_CURSOR ; flags
+	db 4 ; items
+	db "FLAMETHROWER@"
+	db "THUNDERBOLT@"
+	db "ICE BEAM@"
+	db "CANCEL@"
+
+.Refused:
+	writetext BillsDadAllRightKidText
+	waitbutton
+	closetext
+	end
+
+.TeachMove:
+	writetext BillsDadWantMeToTeachAnotherMoveText
+	yesorno
+	iftrue .TeachAnotherMove
+	writetext BillsDadTakeItEasyKidText
+	waitbutton
+	closetext
+	turnobject BILLSFAMILYSHOUSE_MOVETUTOR, RIGHT
+	end
+
+.Incompatible:
+	writetext BillsDadAllRightKidText
+	waitbutton
+	closetext
+	end
+
+BillsDadAskTeachAMoveText:
+	text "Hey kid! I can"
+	line "teach your #MON"
+
+	para "amazing moves if"
+	line "you'd like."
+
+	para "Should I teach a"
+	line "new move?"
+	done
+
+BillsDadAllRightKidText:
+	text "All right, kid!"
+	line "You know where to"
+	
+	para "find me if you"
+	line "change your mind."
+	done
+
+BillsDadWhichMoveShouldITeachText:
+	text "Which move should"
+	line "I teach?"
+	done
+
+BillsDadWantMeToTeachAnotherMoveText:
+	text "Want me to teach"
+	line "another move?"
+	done
+
+BillsDadTakeItEasyKidText:
+	text "Take it easy, kid!"
+	line "Come back whenever"
+	cont "you want!"
+	done
+
+BillsDadMoveText:
+	text_start
+	done
 
 BillTakeThisEeveeText:
 	text "BILL: Hi, <PLAYER>!"
@@ -164,15 +293,29 @@ BillNoEeveeText:
 	line "do?"
 	done
 
-BillPopWontWorkText:
-	text "BILL: My pop, he"
-	line "won't work. All he"
-
-	para "does is goof off"
-	line "all day long."
-
-	para "He's getting to be"
-	line "a real headache…"
+BillPopTravelingText:
+	text "BILL: My pop is"
+	line "traveling right"
+	cont "now."
+	
+	para "He likes to visit"
+	line "his KANTO friends"
+	cont "from time to time."
+	
+	para "One day, I hope to"
+	line "visit MANIACS in"
+	cont "other regions too!"
+	done
+	
+BillPopBackText:
+	text "BILL: My pop is"
+	line "back from KANTO."
+	
+	para "Apparently his"
+	line "MANIAC friend in"
+	
+	para "VERMILLION knows"
+	line "lots of moves!"
 	done
 
 BillsMomText_BeforeEcruteak:
@@ -186,11 +329,11 @@ BillsMomText_BeforeEcruteak:
 	para "CENTER in ECRUTEAK"
 	line "CITY."
 
-	para "My husband went"
-	line "off to the GAME"
+	para "My husband took"
+	line "the MAGNET TRAIN"
 
-	para "CORNER without"
-	line "being called…"
+	para "to see a friend"
+	line "in KANTO."
 	done
 
 BillsMomText_AfterEcruteak:
@@ -258,3 +401,4 @@ BillsFamilysHouse_MapEvents:
 	object_event  2,  3, SPRITE_BILL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BillScript, EVENT_MET_BILL
 	object_event  5,  3, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BillsMomScript, -1
 	object_event  5,  4, SPRITE_TWIN, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BillsYoungerSisterScript, -1
+	object_event 2, 4, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MoveTutorScript, EVENT_BILLS_FAMILYS_HOUSE_MOVE_TUTOR
