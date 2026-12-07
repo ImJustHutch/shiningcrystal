@@ -148,9 +148,6 @@ HandleStepType:
 	rst JumpTable
 	ret
 
-.frozen
-	ret
-
 HandleObjectAction:
 	ld hl, OBJECT_FLAGS1
 	add hl, bc
