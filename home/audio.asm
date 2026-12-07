@@ -177,6 +177,9 @@ endr
 	pop hl
 	ret
 
+WaitPlaySFX::
+	call WaitSFX
+
 PlaySFX::
 ; Play sound effect de.
 ; Sound effects are ordered by priority (highest to lowest)
@@ -215,19 +218,16 @@ PlaySFX::
 	pop bc
 	pop de
 	pop hl
-	ret
-
-WaitPlaySFX::
-	call WaitSFX
-	call PlaySFX
-	ret
+	ret	
 
 WaitSFX::
 ; infinite loop until sfx is done playing
 
 	push hl
-
+	jr .handleLoop
 .wait
+	call DelayFrame
+.handleLoop
 	ld hl, wChannel5Flags1
 	bit SOUND_CHANNEL_ON, [hl]
 	jr nz, .wait
