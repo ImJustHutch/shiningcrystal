@@ -314,7 +314,7 @@ BillPopBackText:
 	para "Apparently his"
 	line "MANIAC friend in"
 	
-	para "VERMILLION knows"
+	para "VERMILION knows"
 	line "lots of moves!"
 	done
 

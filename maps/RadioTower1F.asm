@@ -603,7 +603,7 @@ RadioTower1FMoveTutorIntro1Text:
 	para "visiting a MANIAC"
 	line "friend of mine in"
 	
-	para "VERMILLION and"
+	para "VERMILION and"
 	line "wanted to thank you"
 	
 	para "for puttin' a stop"
