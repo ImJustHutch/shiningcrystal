@@ -4,21 +4,21 @@ This is a hack of Pokémon Crystal.
 
 ## Design Philosophy
 
-My approach with hacks is to remove unnecessary tedium and to give the player as much choice & freedom as possible. I believe that a little quality of life goes a long way, and that a handful of features from modern games can breathe a lot of life back into the older ones. The original Pokémon Crystal has a lot to offer, and I wanted it to shine through, hence the name. 
+The goal is to remove unnecessary tedium and to give the player as much choice & freedom as possible. A little quality of life goes a long way, and a handful of features from modern games can breathe a lot of life back into the older ones. The original Pokémon Crystal has a lot to offer, and I wanted it to shine through, hence the name. 
 
-That being said, GSC definitely still has its flaws. This hack attempts to mitigate those flaws or fix them altogether.
+That said, GSC definitely still has its flaws. This hack attempts to mitigate those flaws or fix them altogether.
 
 ### Pokémon
 
-I have a hard rule to keep things as legal as possible when it comes to the Pokémon themselves for the purposes of transferring up. That means no changing the levels or locations of wild Pokémon, no changing the move sets<sup>*</sup>, and no changing shiny odds. There are some workarounds for this such as in-game trades & eggs, so I use those to give the player Pokémon that are otherwise unobtainable in the vanilla game. The only Pokémon you won't be able to get are the Legendary Birds, Mewtwo, and Mew since I could not come up with a way to organically add them to the game without making them illegal. Fortunately, they can be acquired in any Gen 1 game.
+I have a firm rule to keep the Pokémon themselves legal for transferring up. That means no changing the levels or locations of wild Pokémon, no changing the move sets<sup>*</sup>, and no changing shiny odds. There are some workarounds such as in-game trades & eggs, so I use those to give the player Pokémon that are otherwise unobtainable in the vanilla game. The only Pokémon you won't be able to get are the Legendary Birds, Mewtwo, and Mew since I could not come up with a way to add them to the game legally. Fortunately, they can be acquired in any Gen 1 game.
 
 <sup>*</sup> Many Pokémon have moves within their level-up set that are also TMs, which can be reordered without breaking legality. I am considering playing around with move sets in this way, but may decide it's not worth implementing due to the inconsistent nature of it.
 
 ### Trainers, Experience, & Difficulty (or the lack thereof)
 
-While I have reservations about modifying wild Pokémon for legality reasons, there's no reason why the underleveled trainer Pokémon ought to stay the same. As you probably know, GSC suffers from a very flat level curve once you get past Sudowoodo. Trainers from Ecruteak to Cianwood and even up to the Lake of Rage all have Pokémon in the mid-high teens, with a scarce few in the low twenties. The intention is to give the player the freedom to take whichever route they want, but you end up plowing through weak trainer after weak trainer. This has a side effect of not allowing the player's team to gradually level up as they progress, leading to a tedious, unrewarding grind through the mid game. Not to mention, most trainers only have a couple Pokémon compared to your (likely) full team of 6, including Gym Leaders!
+As you probably know, GSC suffers from a very flat level curve after Sudowoodo. Trainers from Ecruteak to Cianwood and even up to the Lake of Rage all have Pokémon in the mid-high teens, with a scarce few in the low twenties. The intention is to give the player the freedom to take whichever route they want, but you end up plowing through weak trainer after weak trainer. This has a side effect of not allowing the player's team to gradually level up as they progress, leading to a tedious, unrewarding grind through the mid game. Not to mention, most trainers only have a couple Pokémon compared to your (likely) full team of 6, including Gym Leaders!
 
-Because of this, I plan to increase the level of trainers past Ecruteak in either direction by about 5 levels across the board with Gym Leaders receiving some fine tuning based on how much experience that will yield the average team. I also plan to make the 5th, 6th, and 7th Gym Leaders' teams a bit tougher by adding or replacing members of their party. This may even extend to other bosses like the Rocket Admins, Rival fights, Clair, Elite 4, & Champion, but we'll see. Not only will this give the player's party more experience, but it should also adequately challenge the player more as they progress through the game.
+Because of this, I plan to increase the levels of trainer Pokémon past Ecruteak in either direction with levels being higher the farther away from Ecruteak you get. You'll be able to challenge the 5th, 6th, & 7th Gym Leaders in any order with teams & levels adjusted accordingly. I also plan to make all Gym Leaders' teams a bit tougher and feature more Johto-centric teams. This may even extend to other bosses like the Rocket Admins, Rival fights, Clair, Elite 4, & Champion, but we'll see. Not only will these changes give the player's party more experience, but it should also adequately challenge the player more as they progress through the game.
 
 ### Battle
 
@@ -67,25 +67,14 @@ A lot of the changes made can be found on the pokecrystal wiki in the Tutorial s
 * [**Automatically Reuse Repel**](https://github.com/pret/pokecrystal/wiki/Automatically-reuse-Repel)
 * [**Adding a Tradeback NPC**](https://github.com/pret/pokecrystal/wiki/adding-a-tradeback-npc)
 * [**Allow Using a Field Move If the Pokémon Can Learn It**](https://github.com/pret/pokecrystal/wiki/Allow-Using-a-Field-Move-if-the-Pokemon-Can-Learn-It)
+* [**Allow Fishing While Surfing**](https://github.com/pret/pokecrystal/wiki/Allow-fishing-while-surfing)
+* [**Add a New Overworld Sprite**](https://github.com/pret/pokecrystal/wiki/Add-a-new-overworld-sprite)
+* [**Colored Trainer Card Badges**](https://github.com/pret/pokecrystal/wiki/Colored-trainer-card-badges)
+* [**Show the Tops of Leaders' Heads on the Trainer Card**](https://github.com/pret/pokecrystal/wiki/Show-the-tops-of-leaders-heads-on-the-trainer-card)
+* [**Add a Third Trainer Card Page for Kanto badges**](https://github.com/pret/pokecrystal/wiki/Add-a-third-trainer-card-page-for-Kanto-badges)
+* [**Option to Show Shiny Colors in the Pokédex**](https://github.com/pret/pokecrystal/wiki/Option-to-show-shiny-colors-in-Pok%C3%A9dex)
+* [****]()
+* [****]()
+* [****]()
 
 And a final thanks to the community as a whole for having all these resources available so that making your own hack is as easy as it has ever been!
-
-## See also
-
-- [**FAQ**](FAQ.md)
-- [**Documentation**][docs]
-- [**Wiki**][wiki] (includes [tutorials][tutorials])
-- [**Symbols**][symbols]
-- [**Tools**][tools]
-
-You can find us on [Discord (pret, #pokecrystal)](https://discord.gg/d5dubZ3).
-
-For other pret projects, see [pret.github.io](https://pret.github.io/).
-
-[docs]: https://pret.github.io/pokecrystal/
-[wiki]: https://github.com/pret/pokecrystal/wiki
-[tutorials]: https://github.com/pret/pokecrystal/wiki/Tutorials
-[symbols]: https://github.com/pret/pokecrystal/tree/symbols
-[tools]: https://github.com/pret/gb-asm-tools
-[ci]: https://github.com/pret/pokecrystal/actions
-[ci-badge]: https://github.com/pret/pokecrystal/actions/workflows/main.yml/badge.svg
