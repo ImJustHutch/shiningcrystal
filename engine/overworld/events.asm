@@ -869,6 +869,11 @@ CountStep:
 	farcall StepHappiness
 
 .skip_happiness
+	; Check if wHatchCount greater than 0. If it is, hatch next egg
+	ld hl, wHatchCount
+	ld a, [hl]
+	and a
+	jr nz, .hatch
 	; Every 128 steps, offset from the happiness incrementor by 64 & 192 steps,
 	; decrease the hatch counter of all your eggs until you reach the first
 	; one that is ready to hatch.
