@@ -3,6 +3,7 @@ Many of the changes can be found here: https://github.com/pret/pokecrystal/wiki/
 General:
 - All bugfixes outlined in docs/bugs_and_glitches.md have been implemented
 - All censored/cut content restored from Japanese version
+- Game runs in 60fps
 
 QoL:
 - No password needed to reset the clock
@@ -14,6 +15,13 @@ QoL:
 - Shorter low health beep
 - Added Tradeback Guy to the Mobile Center (Gameboy kid closest to the door)
 - Odd Egg now has 50/50 chance of giving a shiny like in Japanese version
+- Happiness increases after 256 steps instead of 512
+- Egg cycle reduced from 256 steps to 128 steps, halving the amount of time it takes to hatch eggs
+- Eggs generate at rates equivalent to modern games
+	- same species, different IDs:		70%
+	- same species, same IDS:			50%
+	- different species, different IDs: 50%
+	- different species, same IDs:		20%
 
 Moves n' stuff:
 - TMs are reusable
@@ -41,12 +49,14 @@ Items:
 - Mary now gives BrightPowder like in HGSS instead of another Pink Bow
 - Scope Lens placed outside the Battle Tower
 
-Aesthetics:
+Graphics:
 - Applied a BGB style color filter. Included program used to edit source pngs with instructions
+- Trainer card badges are shown in color, tops of leaders' heads are visible (no more names), and 3rd page added for Kanto badges
 
 Miscellaneous:
 - Able to bike through the National Park gates
 - Improved outdoor sprite system
+- Toggle shiny palette in Pokedex with Select
 
 
 more to come...
