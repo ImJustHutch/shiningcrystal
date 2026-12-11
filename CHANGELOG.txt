@@ -3,43 +3,46 @@ Many of the changes can be found here: https://github.com/pret/pokecrystal/wiki/
 General:
 - All bugfixes outlined in docs/bugs_and_glitches.md have been implemented
 - All censored/cut content restored from Japanese version
-- Game runs in 60fps
 
-QoL:
+Timesavers:
 - No password needed to reset the clock
-- Much faster saving
+- Removed artificial save delay
 - Prompt to reuse repels
 - Lottery is daily instead of weekly
 - Receive multiples of fruit from trees
 - Kurt makes apricorn balls instantly
-- Shorter low health beep
-- Added Tradeback Guy to the Mobile Center (Gameboy kid closest to the door)
+
+Eggs & Happiness:
 - Odd Egg now has 50/50 chance of giving a shiny like in Japanese version
 - Happiness increases after 256 steps instead of 512
 - Egg cycle reduced from 256 steps to 128 steps
-- Eggs generate at rates equivalent to modern games
+- Eggs generate at rates equivalent to modern games:
 	- same species, different IDs:		70%
 	- same species, same IDS:			50%
 	- different species, different IDs: 50%
 	- different species, same IDs:		20%
-- Trainers offer number after battling instead of having to ask them
-- No longer required to fight trainer rematch teams in order. Defaults to corresponding team based on game progression.
+- Eggs cycles are decremented for all eggs in party even when one is ready to hatch
+- All eggs that are ready to hatch will hatch simultaneously
 
 Moves n' stuff:
 - TMs are reusable
 - TM/HM names are shown in menus & when received
 - HMs are forgettable
 - Pokémon only need to be able to learn a field move in order to use it
-- The Move Deleter is now the Move Reminder. This implementation can teach moves of previous evolutions. No Move Deleter means that there's no way to decrease the number of moves a Pokémon knows (e.g. once a Pokémon learns its 4th move, it will always have 4 moves). As it's uncommon for a Pokémon to want less than 4 moves, I don't consider this a huge loss.
+- The Move Deleter is now the Move Reminder. This implementation can teach moves of previous evolutions. 
 - Goldenrod Move Tutor is free, available after clearing Radio Tower, and can teach endlessly
-- Move Maniac added to the Pokémon Fan Club in Vermillion City. This tutor can teach Gen 1 TM moves not available in game to Kanto Pokémon and any new evolutions introduced (e.g. Slowking)
+- Move Maniac added to the Pokémon Fan Club in Vermillion City that teaches Gen 1 TM moves to Kanto Pokémon and their new evolutions (e.g. Slowking)
 
 Battle:
+- Shorter low health beep
+- Lv 100 Pokémon no longer gain experience (or stat exp if holding Exp. Share)
 - Twineedle can no longer poison Steel types; Tri Attack can no longer burn Fire types or freeze Ice types
 - Text updated to differentiate between miss, fail, & protect	
 - Removed the AI's extra 25% chance to miss status moves
 - Removed both the badge stat boost & type boost
 - Mineral Badge makes Pokémon L70 & under obey instead of the Storm Badge
+- Trainers offer number after battling instead of having to ask them
+- No longer required to fight trainer rematch teams in order. Defaults to corresponding team based on game progression.
 
 Items:
 - Common wild hold item chance increased from 23% to 50%, rare from 2% to 5%
@@ -53,13 +56,16 @@ Items:
 
 Graphics:
 - Applied a BGB style color filter. Included program used to edit source pngs with instructions
+- Game runs in 60fps
 - Trainer card badges are shown in color, tops of leaders' heads are visible (no more names), and 3rd page added for Kanto badges
 - Improved outdoor sprite system
-- Toggle shiny palette in Pokedex with Select
+- Toggle shiny palette in Pokédex with Select
+- Unique icons for every Pokémon including Unown forms & icons are colored by species
 
 Miscellaneous Edits/Fixes:
+- Added Tradeback Guy to the Mobile Center (Gameboy kid closest to the door)
 - Able to bike through the National Park gates
+- Removed redundant move grammar table
+- Reduced command queue to just stone tables
 
-
-To Do:
-- Change DoEggStep to not return on the first egg to hit 0 egg cycles. use value in ram to track number of eggs that need to hatch and hatch them step by step
+more to come...
