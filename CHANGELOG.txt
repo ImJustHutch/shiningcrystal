@@ -22,6 +22,8 @@ QoL:
 	- same species, same IDS:			50%
 	- different species, different IDs: 50%
 	- different species, same IDs:		20%
+- Trainers offer number after battling instead of having to ask them
+- No longer required to fight trainer rematch teams in order. Defaults to corresponding team based on game progression.
 
 Moves n' stuff:
 - TMs are reusable
@@ -34,7 +36,7 @@ Moves n' stuff:
 
 Battle:
 - Twineedle can no longer poison Steel types; Tri Attack can no longer burn Fire types or freeze Ice types
-- Text updated to differentiate between miss, fail, & protect
+- Text updated to differentiate between miss, fail, & protect	
 - Removed the AI's extra 25% chance to miss status moves
 - Removed both the badge stat boost & type boost
 - Mineral Badge makes Pokémon L70 & under obey instead of the Storm Badge

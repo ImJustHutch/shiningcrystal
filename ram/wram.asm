@@ -2451,7 +2451,7 @@ wSpriteFlags:: db
 
 wHandlePlayerStep:: db
 
-	ds 1
+wCurIconMonHasItemOrMail:: db
 
 wPartyMenuActionText:: db
 
@@ -3222,9 +3222,9 @@ wFastShipB1FSceneID::                             db
 wMountMoonSquareSceneID::                         db
 wMobileTradeRoomSceneID::                         db
 wMobileBattleRoomSceneID::                        db
-wRadioTower1FMoveTutorSceneID::				  db
+wRadioTower1FMoveTutorSceneID::				  	  db
 
-	ds 177
+	ds 176
 
 wEventFlags:: flag_array NUM_EVENTS
 
