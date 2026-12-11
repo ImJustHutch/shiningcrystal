@@ -2848,7 +2848,7 @@ wPokedexShowPointerBank:: db
 wd271:: dw ; mobile
 
 NEXTU
-wUnusedEggHatchFlag:: db
+wEggHatchFlag:: db
 
 NEXTU
 ; enemy party
@@ -3353,8 +3353,7 @@ wdc60:: db
 
 wStepCount:: db
 wPoisonStepCount:: db
-wHatchCount:: db
-	ds 3
+	ds 4
 
 wParkBallsRemaining::
 wSafariBallsRemaining:: db

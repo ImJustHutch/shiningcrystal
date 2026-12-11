@@ -155,22 +155,17 @@ DoEggStep::
 	ld hl, wPartyMon1Happiness
 	ld c, 0
 .loop
-	; inc wHatchCount when an egg's egg cycles drop to 0
-	; loop through whole party instead of stopping at first egg to hatch
 	ld a, [de]
 	inc de
-	cp -1
-;	ret z
-	jr z, .end		; reached end of party
+	cp -1			; reached end of party
+	jr z, .end		
 	cp EGG			
 	jr nz, .next	; if not egg, go to next party member
 	dec [hl]		; decrement egg cycles
-	jr nz, .next	; if not 0, go to next party member
-;	ld a, 1			
-;	and a
-	ld hl, wHatchCount
-	inc [hl]		; fallthrough
-;	ret
+	jr nz, .next	; if egg cycles not at 0, go to next party member
+	ld a, TRUE
+	ld [wEggHatchFlag], a
+	; fallthrough
 
 .next
 	push de
@@ -180,8 +175,7 @@ DoEggStep::
 	jr .loop
 
 .end
-	ld hl, wHatchCount
-	ld a, [hl]
+	ld a, [wEggHatchFlag]
 	and a
 	ret
 
@@ -212,8 +206,6 @@ HatchEggs:
 	and a
 	jp nz, .next
 	ld [hl], $78
-	ld hl, wHatchCount
-	dec [hl]
 
 	push de
 
@@ -245,8 +237,6 @@ HatchEggs:
 	ld [wNamedObjectIndex], a
 	ld [wCurSpecies], a
 	call GetPokemonName
-	xor a
-;	ld [wUnusedEggHatchFlag], a
 	call GetBaseData
 	ld a, [wCurPartyMon]
 	ld hl, wPartyMon1
@@ -317,8 +307,6 @@ HatchEggs:
 	pop de
 	jr c, .nonickname
 
-	ld a, TRUE
-;	ld [wUnusedEggHatchFlag], a
 	xor a
 	ld [wMonType], a
 	push de
@@ -344,6 +332,8 @@ HatchEggs:
 	jp .loop
 
 .done
+	xor a
+	ld [wEggHatchFlag], a
 	ret
 
 .Text_HatchEgg:
