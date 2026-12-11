@@ -108,4 +108,4 @@ RaikouSpriteGFX::              INCBIN "gfx/sprites/raikou.2bpp"
 SECTION "Sprites 3", ROMX
 
 ChrisSurfSpriteGFX::		   INCBIN "gfx/sprites/chris_surf.2bpp"
-KrisSurfSpriteGFX::			   INCBIN "gfx/sprites/Kris_surf.2bpp"
+KrisSurfSpriteGFX::			   INCBIN "gfx/sprites/kris_surf.2bpp"

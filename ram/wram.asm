@@ -3354,7 +3354,7 @@ wdc60:: db
 wStepCount:: db
 wPoisonStepCount:: db
 wHatchCount:: db
-	ds 2
+	ds 3
 
 wParkBallsRemaining::
 wSafariBallsRemaining:: db
