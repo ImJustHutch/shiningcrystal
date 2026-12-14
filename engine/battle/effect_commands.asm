@@ -1608,14 +1608,25 @@ BattleCommand_CheckHit:
 ; Keep the damage value intact if we're using (Hi) Jump Kick.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
+	cp EFFECT_TRIPLE_KICK
+	jr z, .handle_hits
 	cp EFFECT_JUMP_KICK
 	jr z, .Missed
+.zero_hits
 	call ResetDamage
 
 .Missed:
 	ld a, 1
 	ld [wAttackMissed], a
 	ret
+
+.handle_hits
+	ld a, [wPlayerDamageTaken]
+	and a
+	jr z, .zero_hits ; triple kick missed the first hit, so carry on normally
+	call ResetDamage
+	ld a, 1
+	ret ; return without setting the wAttackMissed flag so game doesn't think we missed first hit
 
 .DreamEater:
 ; Return z if we're trying to eat the dream of
@@ -2082,7 +2093,7 @@ BattleCommand_FailureText:
 	inc hl
 	ld a, [hl]
 
-; BUG (FIXED): Beat Up may fail to raise Substitute (see docs/bugs_and_glitches.md)
+; BUG (FIXED): Beat Up & Triple Kick may fail to raise Substitute (see docs/bugs_and_glitches.md)
 	cp EFFECT_MULTI_HIT
 	jr z, .multihit
 	cp EFFECT_DOUBLE_HIT
@@ -2090,6 +2101,8 @@ BattleCommand_FailureText:
 	cp EFFECT_POISON_MULTI_HIT
 	jr z, .multihit
 	cp EFFECT_BEAT_UP
+	jr z, .multihit
+	cp EFFECT_TRIPLE_KICK
 	jr z, .multihit
 	jp EndMoveEffect
 
@@ -5192,16 +5205,12 @@ BattleCommand_EndLoop:
 	cp EFFECT_BEAT_UP
 	jr z, .beat_up
 	cp EFFECT_TRIPLE_KICK
-	jr nz, .not_triple_kick
-.reject_triple_kick_sample
-	call BattleRandom
-	and $3
-	jr z, .reject_triple_kick_sample
+	jr nz, .multi_hit
+	ld a, 2 ; number of times it will attempt to loop
+	ld [de], a
 	dec a
-	jr nz, .double_hit
-	ld a, 1
-	ld [bc], a
-	jr .done_loop
+	ld [bc], a ; number of times we have already hit (1)
+	jp .checkhit
 
 .beat_up
 	ldh a, [hBattleTurn]
@@ -5230,7 +5239,7 @@ BattleCommand_EndLoop:
 	res SUBSTATUS_IN_LOOP, [hl]
 	ret
 
-.not_triple_kick
+.multi_hit
 	call BattleRandom
 	and $3
 	cp 2
@@ -5250,6 +5259,10 @@ BattleCommand_EndLoop:
 	jr .double_hit
 
 .in_loop
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_TRIPLE_KICK
+	jr z, .loop_triple_kick
 	ld a, [de]
 	dec a
 	ld [de], a
@@ -5278,6 +5291,22 @@ BattleCommand_EndLoop:
 	xor a
 	ld [bc], a
 	ret
+
+.loop_triple_kick
+	ld a, [bc]
+	inc a
+	ld [bc], a
+	ld a, [de]
+	dec a
+	ld [de], a
+	jr z, .done_loop
+.checkhit
+	push bc ; only need to push bc since de is not used for the rest of EndLoop
+	call BattleCommand_CheckHit ; triple kick must pass accuracy check before looping
+	pop bc
+	cp 1
+	jr z, .done_loop
+	; fallthrough
 
 .loop_back_to_critical
 	ld a, [wBattleScriptBufferAddress + 1]
@@ -5356,16 +5385,16 @@ BattleCommand_HeldFlinch:
 	ld a, [wAttackMissed]
 	and a
 	ret nz
-	
-	; return if already flinched
-	ld a, BATTLE_VARS_SUBSTATUS3_OPP
-	call GetBattleVarAddr
-	bit SUBSTATUS_FLINCHED, [hl]
-	ret nz
 
 	call GetUserItem
 	ld a, b
 	cp HELD_FLINCH
+	ret nz
+	
+	; return if already flinched
+	ld a, BATTLE_VARS_SUBSTATUS3_OPP
+	call GetBattleVar
+	bit SUBSTATUS_FLINCHED, a
 	ret nz
 
 	call CheckSubstituteOpp
