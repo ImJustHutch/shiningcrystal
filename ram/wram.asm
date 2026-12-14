@@ -2320,7 +2320,7 @@ wPoisonStepPartyFlags:: ds PARTY_LENGTH
 wPoisonStepDataEnd::
 ENDU
 
-	ds 3
+	ds 2
 
 
 SECTION "More WRAM 1", WRAMX
@@ -3329,7 +3329,7 @@ wSafariTimeRemaining:: dw
 
 wPhoneList:: ds CONTACT_LIST_SIZE + 1
 
-	ds 2
+	ds 1
 
 wLuckyNumberShowFlag:: db
 wRepelType:: db
