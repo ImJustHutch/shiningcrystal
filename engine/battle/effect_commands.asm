@@ -5353,9 +5353,14 @@ CheckOpponentWentFirst:
 
 BattleCommand_HeldFlinch:
 ; kingsrock
-
 	ld a, [wAttackMissed]
 	and a
+	ret nz
+	
+	; return if already flinched
+	ld a, BATTLE_VARS_SUBSTATUS3_OPP
+	call GetBattleVarAddr
+	bit SUBSTATUS_FLINCHED, [hl]
 	ret nz
 
 	call GetUserItem

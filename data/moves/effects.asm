@@ -49,6 +49,7 @@ PoisonHit:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	poisontarget
 	endmove
 
@@ -91,6 +92,7 @@ BurnHit:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	burntarget
 	endmove
 
@@ -112,6 +114,7 @@ FreezeHit:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	freezetarget
 	endmove
 
@@ -133,6 +136,7 @@ ParalyzeHit:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	paralyzetarget
 	endmove
 
@@ -175,6 +179,7 @@ DreamEater:
 	eatdream
 	checkfaint
 	buildopponentrage
+	kingsrock
 	endmove
 
 MirrorMove:
@@ -553,6 +558,7 @@ AttackDownHit:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	attackdown
 	statdownmessage
 	endmove
@@ -575,6 +581,7 @@ DefenseDownHit:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 ; BUG (FIXED): Moves that lower Defense can do so after breaking a Substitute (see docs/bugs_and_glitches.md)
 	defensedown
 	statdownmessage
@@ -598,6 +605,7 @@ SpeedDownHit:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	speeddown
 	statdownmessage
 	endmove
@@ -620,6 +628,7 @@ SpecialAttackDownHit:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kinsrock
 	specialattackdown
 	statdownmessage
 	endmove
@@ -642,6 +651,7 @@ SpecialDefenseDownHit:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	specialdefensedown
 	statdownmessage
 	endmove
@@ -664,6 +674,7 @@ AccuracyDownHit:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	accuracydown
 	statdownmessage
 	endmove
@@ -686,6 +697,7 @@ EvasionDownHit:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	evasiondown
 	statdownmessage
 	endmove
@@ -711,6 +723,7 @@ DefenseUpHit:
 	statupmessage
 	checkfaint
 	buildopponentrage
+	kingsrock
 	endmove
 
 AttackUpHit:
@@ -733,6 +746,7 @@ AttackUpHit:
 	statupmessage
 	checkfaint
 	buildopponentrage
+	kingsrock
 	endmove
 
 AllUpHit:
@@ -754,6 +768,7 @@ AllUpHit:
 	allstatsup
 	checkfaint
 	buildopponentrage
+	kingsrock
 	endmove
 
 PayDay:
@@ -859,9 +874,9 @@ MultiHit:
 	supereffectivelooptext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	endloop
 	raisesub
-	kingsrock
 	endmove
 
 PoisonMultiHit:
@@ -886,10 +901,10 @@ PoisonMultiHit:
 	supereffectivelooptext
 	checkfaint
 	buildopponentrage
-	endloop
-	raisesub
 	kingsrock
 	poisontarget
+	endloop
+	raisesub
 	endmove
 
 FlinchHit:
@@ -990,6 +1005,7 @@ ConfuseHit:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	confusetarget
 	endmove
 
@@ -1032,6 +1048,7 @@ TriAttack:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	tristatuschance
 	endmove
 
@@ -1077,7 +1094,6 @@ SkyAttack:
 	checkfaint
 	buildopponentrage
 	flinchtarget
-	kingsrock
 	endmove
 
 Substitute:
@@ -1105,6 +1121,7 @@ HyperBeam:
 	rechargenextturn
 	checkfaint
 	buildopponentrage
+	kingsrock
 	endmove
 
 Rage:
@@ -1230,6 +1247,7 @@ TrapTarget:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	traptarget
 	endmove
 
@@ -1315,7 +1333,6 @@ Snore:
 	checkfaint
 	buildopponentrage
 	flinchtarget
-	kingsrock
 	endmove
 
 Conversion2:
@@ -1420,10 +1437,10 @@ TripleKick:
 	supereffectivelooptext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	kickcounter
 	endloop
 	raisesub
-	kingsrock
 	endmove
 
 Thief:
@@ -1481,6 +1498,7 @@ FlameWheel:
 	defrost
 	checkfaint
 	buildopponentrage
+	kingsrock
 	burntarget
 	endmove
 
@@ -1692,6 +1710,7 @@ SacredFire:
 	defrost
 	checkfaint
 	buildopponentrage
+	kingsrock
 	burntarget
 	endmove
 
@@ -1924,6 +1943,7 @@ Earthquake:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	endmove
 
 FutureSight:
@@ -1961,6 +1981,7 @@ Gust:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	endmove
 
 Stomp:
@@ -2027,6 +2048,7 @@ Thunder:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	paralyzetarget
 	endmove
 
@@ -2058,10 +2080,10 @@ BeatUp:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
+	kingsrock
 	endloop
 	beatupfailtext
 	raisesub
-	kingsrock
 	endmove
 
 DefenseCurl:
