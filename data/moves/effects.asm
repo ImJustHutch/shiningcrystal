@@ -628,7 +628,7 @@ SpecialAttackDownHit:
 	supereffectivetext
 	checkfaint
 	buildopponentrage
-	kinsrock
+	kingsrock
 	specialattackdown
 	statdownmessage
 	endmove
