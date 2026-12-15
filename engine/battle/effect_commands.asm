@@ -5386,6 +5386,9 @@ BattleCommand_HeldFlinch:
 	and a
 	ret nz
 
+	call CheckOpponentWentFirst
+	ret nz
+
 	call GetUserItem
 	ld a, b
 	cp HELD_FLINCH
