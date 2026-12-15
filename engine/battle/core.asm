@@ -4316,6 +4316,17 @@ HandleHPHealingItem:
 	ld a, b
 	cp HELD_BERRY
 	ret nz
+	ld a, c
+	cp 30
+	jr nz, .not_gold_berry
+	ldh a, [hBattleTurn]
+	xor 1
+	ldh [hBattleTurn], a
+	call GetQuarterMaxHP
+	ldh a, [hBattleTurn]
+	xor 1
+	ldh [hBattleTurn], a
+.not_gold_berry
 	ld de, wEnemyMonHP + 1
 	ld hl, wEnemyMonMaxHP
 	ldh a, [hBattleTurn]

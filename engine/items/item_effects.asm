@@ -1964,30 +1964,58 @@ GetOneFifthMaxHP:
 	ret
 
 GetHealingItemAmount:
-	push hl
 	ld a, [wCurItem]
-	ld hl, HealingHPAmounts
-	ld d, a
-.next
+	push bc
+	ld b, a
+	farcall GetItemHeldEffect
+	ld a, c
+	cp -1 ; Used for full HP healing items like Max Potion
+	jr z, .FullHP
+	cp 30
+	jr nz, .not_gold_berry
+	ld a, MON_MAXHP
+	call GetPartyParamLocation
+	; GetMaxHP
 	ld a, [hli]
-	cp -1
-	jr z, .NotFound
-	cp d
-	jr z, .done
-	inc hl
-	inc hl
-	jr .next
-
-.NotFound:
+	ld [wHPBuffer1 + 1], a
+	ld b, a
+	ld a, [hl]
+	ld [wHPBuffer1], a
+	ld c, a
+	; GetQuarterMaxHP
+	srl b
+	rr c
+	srl b
+	rr c
+; assumes nothing can have 1024 or more hp
+; at least 1
+	ld a, c
+	and a
+	jr nz, .not_gold_berry
+	inc c
+.not_gold_berry
+	ld e, c
+	ld d, 0
+	and a
+	jr nz, .no_carry
 	scf
-.done
+.no_carry
+	pop bc
+	ret
+
+
+.FullHP:
+	pop bc
+	push hl
+	ld hl, .MaxStatValue
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
 	pop hl
 	ret
 
-INCLUDE "data/items/heal_hp.asm"
+.MaxStatValue:
+	dw MAX_STAT_VALUE
 
 Softboiled_MilkDrinkFunction:
 ; Softboiled/Milk Drink in the field
