@@ -73,6 +73,8 @@ LearnMove:
 	pop de
 	pop hl
 
+	ld b, [hl] ; get saved PP count from forgotten move
+	or b
 	ld [hl], a
 
 	ld a, [wBattleMode]
@@ -177,6 +179,15 @@ ForgetMove:
 	ld c, a
 	ld b, 0
 	add hl, bc
+	push bc	; go to the forgotten move's PP & save PP Ups
+	ld bc, MON_PP - MON_MOVES
+	add hl, bc
+	ld a, [hl]
+	and PP_UP_MASK
+	ld [hl], a
+	ld bc, MON_MOVES - MON_PP
+	add hl, bc
+	pop bc
 	ld a, [hl]
 	;push af
 	;push bc
