@@ -18,6 +18,10 @@ FruitTreeScript::
 
 .fruit
 	farwritetext HeyItsFruitText
+	callasm IsBerry
+	iffalse .skip_plural
+	callasm PluralizeBerry ; print "BERRIES" instead of "BERRY". we default to plural because it's the most likely outcome
+.skip_plural
 	callasm GetFruitTreeCount
 	ifequal FRUIT_TREE_3_MIN, .try_three
 	ifequal FRUIT_TREE_4, .try_four
@@ -61,6 +65,10 @@ FruitTreeScript::
 ; but still gives you the 1 berry too
 ; if not even one berry will fit, print "bag is full text" and do not print ObtainedFruitText 
 	readmem wCurFruit
+	callasm IsBerry
+	iffalse .skip_undo_plural
+	getitemname STRING_BUFFER_3, USE_SCRIPT_VAR ; undo the plural if only one berry is given
+.skip_undo_plural
 	giveitem ITEM_FROM_MEM
 	iffalse .packisfull
 	promptbutton
@@ -81,6 +89,54 @@ FruitTreeScript::
 .end
 	closetext
 	end
+
+IsBerry:
+	ld a, [wCurFruit]
+	cp PSNCUREBERRY
+	jr z, .true
+	cp PRZCUREBERRY
+	jr z, .true
+	cp BURNT_BERRY
+	jr z, .true
+	cp ICE_BERRY
+	jr z, .true
+	cp BITTER_BERRY
+	jr z, .true
+	cp MINT_BERRY
+	jr z, .true
+	cp MYSTERYBERRY
+	jr z, .true
+	cp BERRY
+	jr z, .true
+	cp GOLD_BERRY
+	jr z, .true
+	cp MIRACLEBERRY ; check for completeness even though no MIRACLEBERRY trees exist...yet
+	jr z, .true
+	ld a, 0
+	ld [wScriptVar], a
+	ret
+.true
+	ld a, 1
+	ld [wScriptVar], a
+	ret
+
+PluralizeBerry:
+	ld hl, wStringBuffer3
+.loop
+	ld a, [hli]
+	cp '@' ; string terminator
+	jr nz, .loop
+	dec hl ; hli sent us past the terminator
+	dec hl ; gets us to 'Y'
+	ld a, 'I' ; 'I'
+	ld [hli], a
+	ld a, 'E' ; 'E'
+	ld [hli], a
+	ld a, 'S' ; 'S'
+	ld [hli], a
+	ld a, '@'
+	ld [hl], a
+	ret
 
 GetFruitTreeCount:
 ; RandomRange returns a random number between 0 and 2
