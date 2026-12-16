@@ -2351,9 +2351,10 @@ wItemsPocketCursor::    db
 wKeyItemsPocketCursor:: db
 wBallsPocketCursor::    db
 wTMHMPocketCursor::     db
+wBerryPocketCursor::	db
 
 wPCItemsScrollPosition::        db
-	ds 1
+wBerryPocketScrollPosition::	db
 wItemsPocketScrollPosition::    db
 wKeyItemsPocketScrollPosition:: db
 wBallsPocketScrollPosition::    db
@@ -2460,8 +2461,6 @@ wItemAttributeValue:: db
 wCurPartyLevel:: db
 
 wScrollingMenuListSize:: db
-
-	ds 1
 
 ; used when following a map warp
 wNextWarp:: db
@@ -2885,7 +2884,7 @@ NEXTU
 ; catch tutorial dude pack
 wDudeNumItems:: db
 wDudeItems:: ds 2 * 4 + 1
-
+wDudeNumBerries::
 wDudeNumKeyItems:: db
 wDudeKeyItems:: ds 18 + 1
 
@@ -3041,7 +3040,10 @@ endr
 
 wStoneTableAddress:: dw
 
-	ds 62
+wNumBerries:: db
+wBerries:: ds MAX_BERRIES * 2 + 1
+
+	ds 26
 
 wMapObjects::
 wPlayerObject:: map_object wPlayer ; player is map object 0

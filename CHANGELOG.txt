@@ -4,13 +4,15 @@ General:
 - All bugfixes outlined in docs/bugs_and_glitches.md have been implemented
 - All censored/cut content restored from Japanese version
 
-Timesavers:
+Timesavers/Convenience:
 - No password needed to reset the clock
 - Removed artificial save delay
 - Prompt to reuse repels
 - Lottery is daily instead of weekly
-- Receive multiples of fruit from trees
+- Fruit trees give 3-5 fruit each time
 - Kurt makes apricorn balls instantly
+- Phonebook has room for all numbers
+- Moved Goldenrod NPCs to the side to allow for easier biking
 
 Eggs & Happiness:
 - Odd Egg now has 50/50 chance of giving a shiny like in Japanese version
@@ -23,6 +25,7 @@ Eggs & Happiness:
 	- different species, same IDs:		20%
 - Eggs cycles are decremented for all eggs in party even when one is ready to hatch
 - All eggs that are ready to hatch will hatch simultaneously
+- Removed limitation mean to prevent parents from breeding with their offspring
 
 Moves n' stuff:
 - TMs are reusable
@@ -32,17 +35,20 @@ Moves n' stuff:
 - The Move Deleter is now the Move Reminder. This implementation can teach moves of previous evolutions. 
 - Goldenrod Move Tutor is free, available after clearing Radio Tower, and can teach endlessly
 - Move Maniac added to the Pokémon Fan Club in Vermillion City that teaches Gen 1 TM moves to Kanto Pokémon and their new evolutions (e.g. Slowking)
+- Twineedle can no longer poison Steel types; Tri Attack can no longer burn Fire types or freeze Ice types
+- Triple Kick's hits each have a separate accuracy check (Gen 3+)
+- Reversal can crit & is subject to damage variation (Gen 3+)
 
 Battle:
 - Shorter low health beep
 - Lv 100 Pokémon no longer gain experience (or stat exp if holding Exp. Share)
-- Twineedle can no longer poison Steel types; Tri Attack can no longer burn Fire types or freeze Ice types
 - Text updated to differentiate between miss, fail, & protect	
 - Removed the AI's extra 25% chance to miss status moves
 - Removed both the badge stat boost & type boost
 - Mineral Badge makes Pokémon L70 & under obey instead of the Storm Badge
 - Trainers offer number after battling instead of having to ask them
-- No longer required to fight trainer rematch teams in order. Defaults to corresponding team based on game progression.
+- No longer required to fight trainer rematch teams in order. Defaults to highest level team based on game progression.
+- Loss money is proportional to badges and highest level team member (Gen 3+)
 
 Items:
 - Common wild hold item chance increased from 23% to 50%, rare from 2% to 5%
@@ -53,6 +59,12 @@ Items:
 - Machop holds Brick Piece 5% of the time
 - Mary now gives BrightPowder like in HGSS instead of another Pink Bow
 - Scope Lens placed outside the Battle Tower
+- Type-boosting items increase damage by 20% instead of 10% (Gen 4+)
+- King's Rock chance reduced from 11.7% (30/256) to 10.16% (26/256) to make it closer to 10%
+- King's Rock now affects most moves that don't already flinch and each hit of multi-hit moves has a chance to flinch (Gen 5+)
+- Gold Berry restores 1/4 of max HP (Gen 4+)
+- A few Berry trees now give Gold Berries instead
+- Mysteryberry restores 10 PP instead of 5 (Gen 3+)
 
 Graphics:
 - Applied a BGB style color filter. Included program used to edit source pngs with instructions
@@ -60,10 +72,11 @@ Graphics:
 - Trainer card badges are shown in color, tops of leaders' heads are visible (no more names), and 3rd page added for Kanto badges
 - Improved outdoor sprite system
 - Toggle shiny palette in Pokédex with Select
-- Unique icons for every Pokémon including Unown forms & icons are colored by species
+- Unique icons for every Pokémon (including Unown forms) & icons are colored by species
 
 Miscellaneous Edits/Fixes:
 - Added Tradeback Guy to the Mobile Center (Gameboy kid closest to the door)
+- Can fish while surfing (with new sprites)
 - Able to bike through the National Park gates
 - Removed redundant move grammar table
 - Reduced command queue to just stone tables
