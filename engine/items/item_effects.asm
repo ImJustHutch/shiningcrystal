@@ -2791,6 +2791,10 @@ ApplyPPUp:
 	inc de
 	jr .loop
 
+FarComputeMaxPP::
+	; bc contains address of PP for partymon
+	ld h, b
+	ld l, c
 ComputeMaxPP:
 	push bc
 	; Divide the base PP by 5.

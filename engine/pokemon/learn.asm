@@ -62,20 +62,28 @@ LearnMove:
 	ld bc, MON_PP - MON_MOVES
 	add hl, bc
 
-	push hl
 	push de
+	push hl
 	dec a
 	ld hl, Moves + MOVE_PP
 	ld bc, MOVE_LENGTH
 	call AddNTimes
 	ld a, BANK(Moves)
 	call GetFarByte
-	pop de
 	pop hl
-
-	ld b, [hl] ; get saved PP count from forgotten move
-	or b
-	ld [hl], a
+	ld de, wTempPP
+	ld [de], a 		; put base PP in [de]
+	ld b, a
+	ld a, [hl]
+	and PP_UP_MASK 	; keep PP Up count from previous move
+	or b			; and add to base PP
+	ld [hl], a 		; store back in [hl]
+	ld b, h
+	ld c, l
+	farcall FarComputeMaxPP
+	xor a
+	ld [de], a
+	pop de
 
 	ld a, [wBattleMode]
 	and a
@@ -173,39 +181,14 @@ ForgetMove:
 	pop hl
 	bit B_PAD_B, a
 	jr nz, .cancel
-	push hl
 	ld a, [wMenuCursorY]
 	dec a
 	ld c, a
 	ld b, 0
 	add hl, bc
-	push bc	; go to the forgotten move's PP & save PP Ups
-	ld bc, MON_PP - MON_MOVES
-	add hl, bc
 	ld a, [hl]
-	and PP_UP_MASK
-	ld [hl], a
-	ld bc, MON_MOVES - MON_PP
-	add hl, bc
-	pop bc
-	ld a, [hl]
-	;push af
-	;push bc
-	;call IsHMMove
-	;pop bc
-	;pop de
-	;ld a, d
-	;jr c, .hmmove
-	pop hl
-	add hl, bc
-	and a
+	and a ; clear flags
 	ret
-
-.hmmove
-	ld hl, MoveCantForgetHMText
-	call PrintText
-	pop hl
-	jr .loop
 
 .cancel
 	scf
