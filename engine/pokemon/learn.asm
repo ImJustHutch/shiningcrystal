@@ -72,14 +72,14 @@ LearnMove:
 	call GetFarByte
 	pop hl
 	ld de, wTempPP
-	ld [de], a 		; put base PP in [de]
+	ld [de], a 		; put base PP in [de] for ComputeMaxPP
 	ld b, a
 	ld a, [hl]
 	and PP_UP_MASK 	; keep PP Up count from previous move
 	or b			; and add to base PP
 	ld [hl], a 		; store back in [hl]
-	ld b, h
-	ld c, l
+	ld b, h			; store hl in bc...
+	ld c, l			; becuase farcall overwrites hl, and we need the addr for ComputeMaxPP
 	farcall FarComputeMaxPP
 	xor a
 	ld [de], a
