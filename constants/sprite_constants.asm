@@ -109,41 +109,57 @@ DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 ; SpriteMons indexes (see data/sprites/sprite_mons.asm)
 	const_next $80
 DEF SPRITE_POKEMON EQU const_value
-	const SPRITE_UNOWN ; 80
-	const SPRITE_GEODUDE ; 81
-	const SPRITE_GROWLITHE ; 82
-	const SPRITE_WEEDLE ; 83
-	const SPRITE_SHELLDER ; 84
-	const SPRITE_ODDISH ; 85
-	const SPRITE_GENGAR ; 86
-	const SPRITE_ZUBAT ; 87
-	const SPRITE_MAGIKARP ; 88
-	const SPRITE_SQUIRTLE ; 89
-	const SPRITE_TOGEPI ; 8a
-	const SPRITE_BUTTERFREE ; 8b
-	const SPRITE_DIGLETT ; 8c
-	const SPRITE_POLIWAG ; 8d
-	const SPRITE_PIKACHU ; 8e
-	const SPRITE_CLEFAIRY ; 8f
-	const SPRITE_CHARMANDER ; 90
-	const SPRITE_JYNX ; 91
-	const SPRITE_STARMIE ; 92
-	const SPRITE_BULBASAUR ; 93
-	const SPRITE_JIGGLYPUFF ; 94
-	const SPRITE_GRIMER ; 95
-	const SPRITE_EKANS ; 96
-	const SPRITE_PARAS ; 97
-	const SPRITE_TENTACOOL ; 98
-	const SPRITE_TAUROS ; 99
-	const SPRITE_MACHOP ; 9a
-	const SPRITE_VOLTORB ; 9b
-	const SPRITE_LAPRAS ; 9c
-	const SPRITE_RHYDON ; 9d
-	const SPRITE_MOLTRES ; 9e
-	const SPRITE_SNORLAX ; 9f
-	const SPRITE_GYARADOS ; a0
-	const SPRITE_LUGIA ; a1
-	const SPRITE_HO_OH ; a2
+	const SPRITE_UNOWN 			; 80 | only used as decoration
+	const SPRITE_GEODUDE 		; 81 | only used as decoration
+	const SPRITE_PERSIAN 		; 82 | previously Growlithe, which was used a lot. only used in NationalPark.asm (outdoor)
+	const SPRITE_WEEDLE 		; 83 | only used as decoration
+	const SPRITE_SHELLDER 		; 84 | only used as decoration
+	const SPRITE_ODDISH 		; 85 | only used as decoration now. previously used for Bayleef in PokemonFanClub.asm
+	const SPRITE_GENGAR 		; 86 | only used as decoration
+	const SPRITE_ZUBAT 			; 87 | CeruleanTradeSpeechHouse.asm
+	const SPRITE_MAGIKARP 		; 88 | only used as decoration
+	const SPRITE_SQUIRTLE 		; 89 | only used as decoration
+	const SPRITE_TOGEPI 		; 8a | never used
+	const SPRITE_BUTTERFREE 	; 8b | Route34IlexForestGate.asm
+	const SPRITE_DIGLETT 		; 8c | CeruleanPoliceStation.asm & decoration
+	const SPRITE_POLIWAG 		; 8d | only used as decoration now. previously used for Poliwrath in CeladonCity.asm (outdoor)
+	const SPRITE_PIKACHU 		; 8e | only used as decoration
+	const SPRITE_CLEFAIRY 		; 8f | CeladonMansion1F.asm & decoration (& previously CopycatsHouse1F.asm)
+	const SPRITE_CHARMANDER 	; 90 | only used as decoration
+	const SPRITE_ABRA 			; 91 | previously Jynx. only used in IndigoPlateuPokemonCenter1F.asm
+	const SPRITE_STARMIE 		; 92 | only used as decoration
+	const SPRITE_BULBASAUR 		; 93 | only used as decoration
+	const SPRITE_JIGGLYPUFF 	; 94 | PewterPokecenter1F.asm, RadioTower2F.asm, & decoration
+	const SPRITE_GRIMER 		; 95 | only used as decoration
+	const SPRITE_DRATINI 		; 96 | previously Ekans. only used in BlackthornDragonSpeechHouse.asm
+	const SPRITE_PARAS 			; 97 | never used
+	const SPRITE_TENTACOOL 		; 98 | only used as decoration
+	const SPRITE_MILTANK 		; 99 | previously Tauros. Route39.asm (outdoor) & Route39Barn.asm 
+	const SPRITE_MACHOP 		; 9a | GoldenrodDeptStoreB1F.asm, VermilionCity.asm (outdoor), & decoration
+	const SPRITE_VOLTORB 		; 9b | only used as decoration now. previously used for Electrode in TeamRocketBaseB2F.asm
+	const SPRITE_LAPRAS 		; 9c | never used
+	const SPRITE_RHYDON 		; 9d | only used in DanceTheater.asm now. previously used in MrFujisHouse.asm & CeruleanTradeSpeechHouse.asm
+	const SPRITE_FEAROW 		; 9e | previously Moltres. now only used in Route28SteelWingHouse.asm
+	const SPRITE_SNORLAX 		; 9f | never used
+	const SPRITE_GYARADOS 		; a0 | LakeOfRage.asm (outdoor)
+	const SPRITE_LUGIA 			; a1 | WhirlIslandLugiaChamber.asm
+	const SPRITE_HO_OH 			; a2 | TinTowerRoof.asm (outdoor)
+	const SPRITE_FARFETCH_D		; a3 | CharcoalKiln.asm
+	const SPRITE_NIDORINO		; a4 | MrFujisHouse.asm (uses wrong palette since purple is not available)
+	const SPRITE_PSYDUCK		; a5 | MrFujisHouse.asm
+	const SPRITE_MEOWTH			; a6 | RadioTower4F.asm & CeladonMansion1F.asm
+	const SPRITE_NIDORAN_F		; a7 | CeladonMansion1F.asm
+	const SPRITE_NIDORAN_M		; a8 | PewterCityNidoranSpeechHouse.asm (uses wrong palette since purple is not available)
+	const SPRITE_SPEAROW		; a9 | ViridianNicknameSpeechHouse.asm (uses wrong palette since purple is not available)
+	const SPRITE_RATTATA		; aa | ViridianNicknameSpeechHouse.asm 
+	const SPRITE_BAYLEEF		; ab | PokemonFanClub.asm
+	const SPRITE_KANGASKHAN		; ac | CeruleanTradeSpeechHouse.asm
+	const SPRITE_POLIWRATH		; ad | CeladonCity.asm (outdoor)
+	const SPRITE_BLISSEY		; ae | CopycatsHouse1F.asm
+	const SPRITE_ELECTRODE		; af | TeamRocketBaseB2F.asm
+	const SPRITE_MURKROW		; b0 | TeamRocketBaseB3F.asm
+	const SPRITE_DODRIO			; b1 | CopycatsHouse2F.asm
+	const SPRITE_PIDGEY			; b2 | MrFujisHouse.asm
 DEF NUM_POKEMON_SPRITES EQU const_value - SPRITE_POKEMON
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)
