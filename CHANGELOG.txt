@@ -13,10 +13,11 @@ Timesavers/Convenience:
 - Kurt makes apricorn balls instantly
 - Phonebook has room for all numbers
 - Moved Goldenrod NPCs to the side to allow for easier biking
+- Various battle text automatically scrolls and/or finishes instead of waiting for player input
 
 Eggs & Happiness:
-- Odd Egg now has 50/50 chance of giving a shiny like in Japanese version
 - Happiness increases after 256 steps instead of 512
+- Odd Egg now has 50/50 chance of giving a shiny like in Japanese version
 - Egg cycle reduced from 256 steps to 128 steps
 - Eggs generate at rates equivalent to modern games:
 	- same species, different IDs:		70%
@@ -25,12 +26,12 @@ Eggs & Happiness:
 	- different species, same IDs:		20%
 - Eggs cycles are decremented for all eggs in party even when one is ready to hatch
 - All eggs that are ready to hatch will hatch simultaneously
-- Removed limitation mean to prevent parents from breeding with their offspring
+- Removed limitation meant to prevent parents from breeding with their offspring
 
 Moves n' stuff:
 - TMs are reusable
-- TM/HM names are shown in menus & when received
 - HMs are forgettable
+- TM/HM names are shown in menus & when received
 - Pokémon only need to be able to learn a field move in order to use it
 - The Move Deleter is now the Move Reminder. This implementation can teach moves of previous evolutions. 
 - Goldenrod Move Tutor is free, available after clearing Radio Tower, and can teach endlessly
@@ -38,6 +39,7 @@ Moves n' stuff:
 - Twineedle can no longer poison Steel types; Tri Attack can no longer burn Fire types or freeze Ice types
 - Triple Kick's hits each have a separate accuracy check (Gen 3+)
 - Reversal can crit & is subject to damage variation (Gen 3+)
+- PP Ups get carried over when teaching a new move
 
 Battle:
 - Shorter low health beep
@@ -52,11 +54,12 @@ Battle:
 
 Items:
 - Common wild hold item chance increased from 23% to 50%, rare from 2% to 5%
-- Abra holds Twistedspoon 5% of the time
-- Ditto holds MetalPowder 5% of the time
-- Jigglypuff holds Polkadot Bow 5% of the time
-- Pikachu holds Light Ball 5% of the time
-- Machop holds Brick Piece 5% of the time
+- The following Pokémon now hold the corresponding item 5% of the time:
+	- Abra 			Twistedspoon
+	- Ditto 		MetalPowder
+	- Jigglypuff 	Polkadot Bow
+	- Pikachu 		Light Ball
+	- Machop 		Brick Piece
 - Mary now gives BrightPowder like in HGSS instead of another Pink Bow
 - Scope Lens placed outside the Battle Tower
 - Type-boosting items increase damage by 20% instead of 10% (Gen 4+)
@@ -65,6 +68,7 @@ Items:
 - Gold Berry restores 1/4 of max HP (Gen 4+)
 - A few Berry trees now give Gold Berries instead
 - Mysteryberry restores 10 PP instead of 5 (Gen 3+)
+- Added Berry pocket to the pack
 
 Graphics:
 - Applied a BGB style color filter. Included program used to edit source pngs with instructions
@@ -73,6 +77,8 @@ Graphics:
 - Improved outdoor sprite system
 - Toggle shiny palette in Pokédex with Select
 - Unique icons for every Pokémon (including Unown forms) & icons are colored by species
+- Overworld Pokemon use their correct sprite/icon & palette (with a few exceptions)
+- Tiles animate even when textboxes are open
 
 Miscellaneous Edits/Fixes:
 - Added Tradeback Guy to the Mobile Center (Gameboy kid closest to the door)
@@ -80,5 +86,9 @@ Miscellaneous Edits/Fixes:
 - Able to bike through the National Park gates
 - Removed redundant move grammar table
 - Reduced command queue to just stone tables
+- Boot up sound plays when using TM/HM
+- Rival1's Pokemon can use held items
 
 more to come...
+
+Trainers: (?)
