@@ -3,7 +3,7 @@ SpriteMons:
 	table_width 1
 	db UNOWN
 	db GEODUDE
-	db GROWLITHE
+	db PERSIAN
 	db WEEDLE
 	db SHELLDER
 	db ODDISH
@@ -44,7 +44,6 @@ SpriteMons:
 	db NIDORAN_M
 	db SPEAROW
 	db RATTATA
-	db PERSIAN
 	db BAYLEEF
 	db KANGASKHAN
 	db POLIWRATH
