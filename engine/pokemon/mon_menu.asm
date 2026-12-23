@@ -179,6 +179,9 @@ SwitchPartyMons:
 	call SetDefaultBGPAndOBP
 	call DelayFrame
 
+	ld a, [wSwitchMon]
+	ld [wMenuCursorY], a
+
 	farcall PartyMenuSelect
 	bit B_PAD_B, b
 	jr c, .DontSwitch
