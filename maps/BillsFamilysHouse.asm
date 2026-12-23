@@ -11,6 +11,7 @@ BillsFamilysHouse_MapScripts:
 	callback MAPCALLBACK_OBJECTS, BillsFamilysHouseBillsDadCallback
 	
 BillsFamilysHouseBillsDadCallback:
+	disappear BILLSFAMILYSHOUSE_MOVETUTOR
 	checkevent EVENT_MET_MOVE_TUTOR
 	iffalse .finish
 	appear BILLSFAMILYSHOUSE_MOVETUTOR
